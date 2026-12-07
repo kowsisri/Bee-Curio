@@ -62,7 +62,24 @@ main{padding:10px clamp(18px,5vw,64px) 110px;max-width:1280px;margin:auto;animat
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header id="hd"></header><main id="main"></main>
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyASvFI1xOY2UWAq6QL5p9bFtBnotu-Pnp0",
+  authDomain: "my-lil-sci-tracker.firebaseapp.com",
+  projectId: "my-lil-sci-tracker",
+  storageBucket: "my-lil-sci-tracker.firebasestorage.app",
+  messagingSenderId: "740608907917",
+  appId: "1:740608907917:web:b70f5fc626293d74dd20c4",
+  measurementId: "G-5LVEC25QBV"
+};
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+let currentUser = null, cloudReady = false, cloudTimer = null, cloudBusy = false;
 const K='doctoral-hq-v1',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),T=()=>ymd(new Date());
@@ -89,7 +106,12 @@ projects:[{id:uid(),title:'Thesis chapter 2',status:'Writing',progress:35,due:ym
 papers:[{id:uid(),title:'A paper I will definitely read this week',url:'',status:'To read',notes:''}],lab:[],course:[],miles:[],hobbies:[],tries:[{id:uid(),title:'Pottery class',status:'Someday',notes:'Hands that hold clay, not pipettes.'}],habits:[{id:uid(),title:'Walk outside',target:'daily',days:[],notes:''}],events:[]});
 let S;try{S=JSON.parse(localStorage.getItem(K))||seed()}catch(e){S=seed()}
 const ui={tab:{research:'projects',life:'hobbies'},range:'all',st:'all',t:1500,run:0};
-function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Storage full — remove a photo or export a backup.')}}
+function cloudSafeState(){const copy=JSON.parse(JSON.stringify(S));copy.photos=[];return copy}
+function queueCloudSave(){if(!currentUser||!cloudReady)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(async()=>{if(!currentUser)return;try{cloudBusy=true;await setDoc(doc(db,'users',currentUser.uid),{state:cloudSafeState(),updatedAt:serverTimestamp()});setCloudLabel('Synced')}catch(e){console.error(e);setCloudLabel('Sync error');toast('Cloud sync failed. Check your connection and Firebase rules.')}finally{cloudBusy=false}},700)}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Storage full — remove a photo or export a backup.')}queueCloudSave()}
+function setCloudLabel(status){const el=$('#cloud-status');if(el)el.textContent=status}
+async function googleSignIn(){try{const provider=new GoogleAuthProvider();await signInWithPopup(auth,provider)}catch(e){console.error(e);toast(e.code==='auth/unauthorized-domain'?'Add this website domain in Firebase Authentication settings.':'Google sign-in failed: '+(e.code||e.message))}}
+onAuthStateChanged(auth,async user=>{currentUser=user;cloudReady=false;if(!user){setCloudLabel('Local only');render();return}setCloudLabel('Loading cloud…');try{const ref=doc(db,'users',user.uid),snap=await getDoc(ref);const localPhotos=S.photos||[];if(snap.exists()&&snap.data().state){S={...seed(),...snap.data().state,photos:localPhotos};localStorage.setItem(K,JSON.stringify(S));render();setCloudLabel('Synced')}else{await setDoc(ref,{state:cloudSafeState(),updatedAt:serverTimestamp()});setCloudLabel('Synced')}cloudReady=true}catch(e){console.error(e);setCloudLabel('Sync unavailable');toast('Could not load cloud data. Check Firestore rules.')} });
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3200)}
 function scene(i){const L='#d6f65b';const bg=[['#efeae0','#e3ded2'],['#e8e5da','#d9d4c6'],['#f1ede3','#dcd8cb']][i%3];
 const art=[`<circle cx="520" cy="210" r="120" fill="${L}"/><path d="M0 430 L170 270 L290 380 L430 230 L600 400 L720 320 L800 410V600H0Z" fill="#7dd3fc"/><path d="M0 500 L140 400 L300 480 L470 380 L640 490 L800 430V600H0Z" fill="#818cf8"/><path d="M0 550Q200 510 400 550T800 540V600H0Z" fill="#5b3df5"/>`,
@@ -146,7 +168,7 @@ const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(
 setInterval(()=>{if(ui.run){ui.t--;const e=$('#tm');if(e)e.textContent=fmt(ui.t);if(ui.t<=0){ui.run=0;ui.t=1500;toast('Time. Stretch, sip, breathe.');render()}}},1e3);
 V.settings=()=>`<div class="page"><div class="eyebrow">Make it yours</div><h1>Photos & backup</h1><p class="sub" style="max-width:56ch">Add your own pictures (they stay in this browser) — the first becomes your home banner; tap any to set it. Until then, soft illustrated landscapes fill in.</p><div class="btns"><label class="btn">Add photos<input type="file" id="ph" accept="image/*" multiple hidden></label></div><div class="pg">${imgs().map((s,i)=>`<div><img class="${i===(S.hero||0)%imgs().length?'hs':''}" src="${s}" data-a="hero" data-i="${i}" alt="">${S.photos.length?`<button data-a="rmphoto" data-i="${i}" aria-label="Remove">✕</button>`:''}</div>`).join('')}</div>
 <h2 style="margin:44px 0 12px;font-size:34px">Backup</h2><p class="sub" style="max-width:56ch">Data lives in this browser. Export regularly; import to restore or move devices.</p><div class="btns"><button class="btn" data-a="export">Export JSON</button><label class="btn o">Import backup<input type="file" id="im" accept=".json,application/json" hidden></label><button class="btn o" data-a="reset">Reset everything</button></div></div>`;
-function render(){let r=location.hash.slice(1);if(!V[r])r='home';$('#hd').innerHTML='<a class="logo" href="#home">✦ Doctoral HQ</a><nav>'+links.map(l=>`<a href="#${l[0]}" class="${l[0]===r?'on':''}">${l[1]}</a>`).join('')+'</nav><button class="btn l" data-a="add" data-k="tasks">+ Quick add</button>';$('#main').innerHTML=V[r]()}
+function render(){let r=location.hash.slice(1);if(!V[r])r='home';$('#hd').innerHTML='<a class="logo" href="#home">✦ Doctoral HQ</a><nav>'+links.map(l=>`<a href="#${l[0]}" class="${l[0]===r?'on':''}">${l[1]}</a>`).join('')+'</nav><span id="cloud-status" style="font-size:11px;color:var(--mute);white-space:nowrap">'+(currentUser?'Cloud ready':'Local only')+'</span>'+(currentUser?'<button class="btn o" data-a="logout">Sign out</button>':'<button class="btn o" data-a="login">Sign in</button>')+'<button class="btn l" data-a="add" data-k="tasks">+ Quick add</button>';$('#main').innerHTML=V[r]()}
 function form(key,id){const c=CFG[key],it=id?S[key].find(x=>x.id===id):{},o=document.createElement('div');o.className='ov';
 o.innerHTML=`<form class="mod"><h3>${id?'Edit':'New'} ${c.n.toLowerCase()}</h3>${c.f.map(f=>{const v=it[f.k]??(f.k==='status'?(f.o[0]):f.k==='cat'?'Research':f.k==='pri'?'Medium':'');const n=`name="${f.k}"`;return`<label>${f.l}</label>`+(f.t==='sel'?`<select ${n}>${f.o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`:f.t==='ta'?`<textarea ${n} rows="3">${esc(v)}</textarea>`:`<input ${n} type="${f.t==='num'?'number':f.t==='url'?'url':f.t}" ${f.t==='num'?'min=0 max=100':''} value="${esc(v)}" ${f.k==='title'?'required':''}>`)}).join('')}<div class="btns"><button class="btn">Save</button><button type="button" class="btn o" data-a="close">Cancel</button></div></form>`;
 document.body.append(o);o.querySelector('input').focus();
@@ -156,7 +178,7 @@ if(key==='tasks'||key==='course'||key==='miles'){if(t.status==='Completed')t.don
 if(!id)S[key].push(t);save();o.remove();render()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.ov')?.remove()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k,id,f,v,c,i}=b.dataset;const item=()=>S[k].find(x=>x.id===id);
-if(a==='add')form(k);else if(a==='edit')form(k,id);else if(a==='close')document.querySelector('.ov').remove();
+if(a==='login'){await googleSignIn();return}else if(a==='logout'){try{await signOut(auth)}catch(err){toast('Sign out failed.')}return}else if(a==='add')form(k);else if(a==='edit')form(k,id);else if(a==='close')document.querySelector('.ov').remove();
 else if(a==='del'){if(confirm&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure?';setTimeout(()=>{b.dataset.sure='';b.textContent='✕'},2500);return}S[k]=S[k].filter(x=>x.id!==id)}
 else if(a==='toggle'){const t=item(),d=t.status==='Completed';t.status=d?'In Progress':'Completed';d?delete t.doneAt:t.doneAt=T()}
 else if(a==='cycle'){const t=item(),o=CFG[k].f.find(x=>x.k===f).o;t[f]=o[(o.indexOf(t[f])+1)%o.length];if(f==='status'){t.status==='Completed'?t.doneAt=T():delete t.doneAt}}
