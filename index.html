@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doctoral HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#ece8de;--ink:#231b5c;--mute:#8a867d;--line:#ddd8cc;--lime:#d6f65b;--limeI:#111;--btn:#5b3df5;--btnI:#fff;--r:30px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1946;--card:#29245a;--ink:#f3f1ff;--mute:#a9a3d8;--line:#3d3880;--btn:#8b7bff;--btnI:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1946;--card:#29245a;--ink:#f3f1ff;--mute:#a9a3d8;--line:#3d3880;--btn:#8b7bff;--btnI:#fff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter Tight",Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+h1,h2,h3{font-weight:500;letter-spacing:-.04em;margin:0;line-height:1}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);display:flex;align-items:center;gap:28px;padding:18px clamp(18px,5vw,64px)}
+.logo{font-weight:600;font-size:19px;letter-spacing:-.03em;text-decoration:none;display:flex;gap:8px;align-items:center}
+header nav{display:flex;gap:26px;margin-left:auto;font-size:14px}header nav a{text-decoration:none;color:var(--mute);padding:4px 0;border-bottom:2px solid transparent}header nav a.on,header nav a:hover{color:var(--ink);border-color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;background:var(--btn);color:var(--btnI);padding:12px 22px;border-radius:99px;cursor:pointer;font-weight:500;text-decoration:none;transition:.25s}
+.btn:hover{transform:translateY(-2px)}.btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.l{background:var(--lime);color:#231b5c}
+.btn i{font-style:normal;background:var(--btnI);color:var(--btn);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;margin:-6px -12px -6px 0;font-size:13px}
+main{padding:10px clamp(18px,5vw,64px) 110px;max-width:1280px;margin:auto;animation:in .45s}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:center;min-height:470px;margin-bottom:56px}
+.hero h1{font-size:clamp(46px,8.2vw,112px);margin:14px 0 18px;letter-spacing:-.055em}.hero .sub{font-size:clamp(17px,2vw,24px);color:var(--mute);margin:0 0 26px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hv{position:relative;height:100%;min-height:340px}.hv::before{content:"";position:absolute;left:2%;top:6%;width:62%;aspect-ratio:1;border-radius:50%;background:var(--lime)}
+.hv img{position:absolute;right:0;top:0;width:88%;height:100%;object-fit:cover;border-radius:44% 44% 36px 36px/32% 32% 36px 36px;display:block}
+.float{position:absolute;right:4%;bottom:7%;background:var(--bg);border-radius:99px;padding:10px 20px 10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px #0003;font-size:13px}.float b{font-size:20px;letter-spacing:-.03em;display:block;line-height:1}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lime);color:#231b5c;font-size:12px;font-weight:600}
+.band{display:grid;grid-template-columns:.8fr 3fr;gap:24px;align-items:center;margin-bottom:56px}.band h2{font-size:clamp(26px,3vw,38px);margin:12px 0 22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fc{position:relative;height:340px;border-radius:var(--r);overflow:hidden;background:var(--card);color:#fff;transition:.3s}.fc:hover{transform:translateY(-4px)}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.15)}.fc::after{content:"";position:absolute;left:-10%;right:-10%;top:30%;height:34px;background:var(--lime);transform:rotate(-5deg);mix-blend-mode:multiply;opacity:.95}
+.cap{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:#ffffff2e;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:99px;padding:8px 8px 8px 10px;display:flex;gap:10px;align-items:center}.cap .m{flex:1;min-width:0;font-size:13px;line-height:1.2}.cap .m b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cap .m span{opacity:.8;font-size:11px}
+.cb{width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#231b5c;cursor:pointer;flex:none}.cb:hover{background:var(--lime)}
+.lbox{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:34px;align-items:center;margin-bottom:56px}
+.limec{background:var(--lime);border-radius:var(--r);aspect-ratio:1;position:relative;overflow:hidden;display:grid;place-items:center}.limec img{width:82%;height:82%;object-fit:cover;border-radius:50% 50% 24px 24px;filter:none}.limec::after{content:"✦";position:absolute;top:14%;right:18%;font-size:24px;color:#231b5c}
+.lbox h2{font-size:clamp(30px,3.6vw,48px);margin:12px 0 14px}.lbox p{color:var(--mute);max-width:30ch;margin:0 0 22px}
+.pr{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:10px 12px 10px 10px;margin-bottom:10px;text-decoration:none;transition:.25s}.pr:hover{background:var(--card)}.pr .d{width:46px;height:46px;border-radius:50%;background:var(--lime);color:#231b5c;display:grid;place-items:center;font-weight:600;flex:none;font-size:15px}
+.pr .m{flex:1;min-width:0;font-size:14px;line-height:1.25}.pr .m b{display:block;font-weight:500}.pr .m span{color:var(--mute);font-size:12px}.pr .m .bar{margin-top:6px}.pr .go{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:56px}.two h2{font-size:30px;margin:10px 0 18px}
+.dark{background:linear-gradient(135deg,#5b3df5,#b44cf0 60%,#ff5da2);color:#f3f1ea;border-radius:40px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:end}.dark h2{font-size:clamp(30px,4.4vw,58px)}.dark h2 em{font-style:normal;color:var(--lime)}.dark p{color:#efeaff;max-width:36ch;margin:16px 0 0}
+.week{display:flex;gap:10px;align-items:flex-end;height:150px}.week div{flex:1;text-align:center;font-size:11px;color:#efeaff}.week i{display:block;background:var(--lime);border-radius:99px;min-height:8px;margin-bottom:8px;transition:height .7s}.week .td i{background:#ffd23f}
+.banner{background:var(--lime);color:#231b5c;padding:12px 20px;border-radius:99px;margin-bottom:30px;font-size:14px;display:inline-block}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);display:block;cursor:pointer;transition:.3s;filter:none}.strip img:hover{transform:scale(1.02);filter:none}
+.page h1{font-size:clamp(48px,8vw,104px);letter-spacing:-.055em;margin:12px 0 26px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border:1px solid var(--line);border-radius:28px;margin-bottom:10px;transition:.25s}.row:hover{background:var(--card)}.row .b{flex:1;min-width:0}.row .t{font-weight:500;font-size:17px;letter-spacing:-.02em}.done .t{text-decoration:line-through;color:var(--mute)}
+.chip{display:inline-block;font-size:12px;padding:3px 12px;border-radius:99px;background:var(--card);margin:6px 6px 0 0;border:0;text-decoration:none}button.chip{cursor:pointer}button.chip:hover{background:var(--lime);color:#231b5c}.chip.hi{background:#ff5da2;color:#fff}.chip.ok{background:var(--lime);color:#231b5c}.chip.late{color:#d4573b;font-weight:600}
+.note{color:var(--mute);font-size:13px;margin-top:6px;white-space:pre-wrap}
+.chk{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;flex:none;margin-top:1px;font-size:13px}.chk.on{background:var(--lime);border-color:var(--lime);color:#231b5c}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--lime);border-radius:9px;transition:width .7s;box-shadow:inset 0 0 0 1px #0002}
+.acts{display:flex;gap:4px}.acts button{background:none;border:1px solid var(--line);color:var(--mute);cursor:pointer;padding:4px 12px;border-radius:99px;font-size:12px}.acts button:hover{background:var(--btn);color:#fff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.tabs button{border:1px solid var(--line);background:none;padding:8px 18px;border-radius:99px;cursor:pointer;color:var(--mute)}.tabs button.on{background:var(--btn);color:#fff;border-color:var(--btn)}
+.empty{color:var(--mute);padding:16px 20px;border:1px dashed var(--line);border-radius:28px;margin-bottom:10px}
+.focus{max-width:700px;margin:5vh auto;text-align:center}.focus h1{font-size:clamp(38px,7vw,78px);margin:18px 0 10px}.tm{font-size:clamp(64px,12vw,130px);letter-spacing:-.06em;font-weight:500;margin:24px 0;background:var(--lime);color:#231b5c;border-radius:var(--r);padding:6px 0}
+.ov{position:fixed;inset:0;background:rgba(35,27,92,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.mod{background:var(--bg);border-radius:var(--r);padding:26px;width:min(480px,100%);max-height:90vh;overflow:auto}.mod h3{font-size:28px;margin-bottom:6px}
+.mod label{display:block;font-size:12px;color:var(--mute);margin:12px 0 4px}.mod input,.mod select,.mod textarea{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;z-index:60;font-size:14px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:20px}.pg div{position:relative}.pg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;display:block;cursor:pointer}.pg .hs{outline:3px solid var(--lime);outline-offset:2px}.pg button{position:absolute;top:8px;right:8px;border:0;border-radius:50%;background:#fff;color:#231b5c;cursor:pointer;width:28px;height:28px}
+.dots{display:flex;gap:5px;margin-top:8px}.dots span{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots .on{background:var(--lime)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.sub{color:var(--mute)}
+@media(max-width:860px){header{gap:10px}header nav{position:fixed;bottom:0;left:0;right:0;margin:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;gap:0;padding:10px 4px calc(10px + env(safe-area-inset-bottom,0px));z-index:35}header nav a{font-size:12px}header .btn{margin-left:auto;padding:9px 16px}
+.hero,.band,.lbox,.two,.dark{grid-template-columns:1fr}.hero{min-height:0}.hv{min-height:360px}.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px}.fc{flex:0 0 72%;scroll-snap-align:start}.limec{max-width:340px}.strip{grid-template-columns:1fr 1fr}main{padding-bottom:130px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header id="hd"></header><main id="main"></main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyASvFI1xOY2UWAq6QL5p9bFtBnotu-Pnp0",
+  authDomain: "my-lil-sci-tracker.firebaseapp.com",
+  projectId: "my-lil-sci-tracker",
+  storageBucket: "my-lil-sci-tracker.firebasestorage.app",
+  messagingSenderId: "740608907917",
+  appId: "1:740608907917:web:b70f5fc626293d74dd20c4",
+  measurementId: "G-5LVEC25QBV"
+};
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+let currentUser = null, cloudReady = false, cloudTimer = null, cloudBusy = false;
+const K='doctoral-hq-v1',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),T=()=>ymd(new Date());
+const dd=s=>Math.round((new Date(s+'T00:00')-new Date(T()+'T00:00'))/864e5);
+const fd=s=>new Date(s+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const cd=s=>{const d=dd(s);return d<0?-d+'d overdue':d==0?'today':d==1?'tomorrow':d+'d left'};
+const ST=['Not Started','In Progress','Completed'],PR=['High','Medium','Low'],CAT=['Research','Writing','Lab','Coursework','Admin','Life'];
+const F=(k,l,t='text',o)=>({k,l,t,o});
+const CFG={
+tasks:{n:'Task',f:[F('title','Task'),F('cat','Category','sel',CAT),F('pri','Priority','sel',PR),F('status','Status','sel',ST),F('due','Deadline','date'),F('notes','Notes','ta'),F('upd','Progress update (optional)')]},
+projects:{n:'Project',t:'Projects & experiments',f:[F('title','Project / experiment'),F('status','Stage','sel',['Planning','Running','Analysing','Writing','Done']),F('progress','Progress %','num'),F('due','Next milestone','date'),F('notes','Notes','ta')]},
+papers:{n:'Paper',t:'Reading list',f:[F('title','Paper title'),F('url','URL','url'),F('status','Reading status','sel',['To read','Reading','Read']),F('notes','Notes','ta')]},
+lab:{n:'Lab record',t:'Lab notebook',f:[F('title','Experiment'),F('date','Date','date'),F('result','Outcome','sel',['Worked','Partly','Failed (educational)','Pending']),F('notes','Protocol, observations','ta')]},
+course:{n:'Assignment',t:'Coursework',f:[F('title','Assignment / course'),F('due','Due','date'),F('status','Status','sel',ST),F('notes','Notes','ta')]},
+miles:{n:'Milestone',t:'Milestones',f:[F('title','Milestone'),F('due','Deadline','date'),F('status','Status','sel',ST),F('notes','Notes','ta')]},
+hobbies:{n:'Hobby',t:'Hobbies & side projects',f:[F('title','Hobby / project'),F('progress','Progress %','num'),F('notes','Notes','ta')]},
+tries:{n:'Idea',t:'Want to try',f:[F('title','Activity'),F('status','Status','sel',['Someday','Planned','Tried it!']),F('notes','Notes','ta')]},
+habits:{n:'Habit',t:'Goals & habits',habit:1,f:[F('title','Goal / habit'),F('target','Target (e.g. daily)'),F('notes','Notes','ta')]},
+events:{n:'Event',t:'Important dates',f:[F('title','Event'),F('date','Date','date'),F('notes','Notes','ta')]}};
+const TABS={research:['projects','papers','lab','course','miles'],life:['hobbies','tries','habits','events']};
+const seed=()=>({name:'Researcher',hero:0,photos:[],
+tasks:[{id:uid(),title:'Re-run the experiment that worked once',cat:'Lab',pri:'High',status:'In Progress',due:ymd(new Date(Date.now()+864e5)),notes:'Same buffer. Same hopes.'},{id:uid(),title:'Draft methods section',cat:'Writing',pri:'Medium',status:'Not Started',due:ymd(new Date(Date.now()+6*864e5)),notes:''}],
+projects:[{id:uid(),title:'Thesis chapter 2',status:'Writing',progress:35,due:ymd(new Date(Date.now()+30*864e5)),notes:'Edit me, delete me, make me yours.'}],
+papers:[{id:uid(),title:'A paper I will definitely read this week',url:'',status:'To read',notes:''}],lab:[],course:[],miles:[],hobbies:[],tries:[{id:uid(),title:'Pottery class',status:'Someday',notes:'Hands that hold clay, not pipettes.'}],habits:[{id:uid(),title:'Walk outside',target:'daily',days:[],notes:''}],events:[]});
+let S;try{S=JSON.parse(localStorage.getItem(K))||seed()}catch(e){S=seed()}
+const ui={tab:{research:'projects',life:'hobbies'},range:'all',st:'all',t:1500,run:0};
+function cloudSafeState(){const copy=JSON.parse(JSON.stringify(S));copy.photos=[];return copy}
+function queueCloudSave(){if(!currentUser||!cloudReady)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(async()=>{if(!currentUser)return;try{cloudBusy=true;await setDoc(doc(db,'users',currentUser.uid),{state:cloudSafeState(),updatedAt:serverTimestamp()});setCloudLabel('Synced')}catch(e){console.error(e);setCloudLabel('Sync error');toast('Cloud sync failed. Check your connection and Firebase rules.')}finally{cloudBusy=false}},700)}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Storage full — remove a photo or export a backup.')}queueCloudSave()}
+function setCloudLabel(status){const el=$('#cloud-status');if(el)el.textContent=status}
+async function googleSignIn(){
+  try{
+    const provider=new GoogleAuthProvider();
+    // Mobile browsers are more reliable with a full-page redirect than a popup.
+    const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if(isMobile){await signInWithRedirect(auth,provider);return;}
+    await signInWithPopup(auth,provider);
+  }catch(e){
+    console.error(e);
+    toast(e.code==='auth/unauthorized-domain'?'Add this website domain in Firebase Authentication settings.':'Google sign-in failed: '+(e.code||e.message));
+  }
+}
+// Complete a mobile Google redirect when the browser returns to this page.
+getRedirectResult(auth).catch(e=>{
+  console.error('Google redirect sign-in error:',e);
+  toast('Google sign-in failed: '+(e.code||e.message));
+});
+onAuthStateChanged(auth,async user=>{currentUser=user;cloudReady=false;if(!user){setCloudLabel('Local only');render();return}setCloudLabel('Loading cloud…');try{const ref=doc(db,'users',user.uid),snap=await getDoc(ref);const localPhotos=S.photos||[];if(snap.exists()&&snap.data().state){S={...seed(),...snap.data().state,photos:localPhotos};localStorage.setItem(K,JSON.stringify(S));render();setCloudLabel('Synced')}else{await setDoc(ref,{state:cloudSafeState(),updatedAt:serverTimestamp()});setCloudLabel('Synced')}cloudReady=true}catch(e){console.error(e);setCloudLabel('Sync unavailable');toast('Could not load cloud data. Check Firestore rules.')} });
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),3200)}
+function scene(i){const L='#d6f65b';const bg=[['#efeae0','#e3ded2'],['#e8e5da','#d9d4c6'],['#f1ede3','#dcd8cb']][i%3];
+const art=[`<circle cx="520" cy="210" r="120" fill="${L}"/><path d="M0 430 L170 270 L290 380 L430 230 L600 400 L720 320 L800 410V600H0Z" fill="#7dd3fc"/><path d="M0 500 L140 400 L300 480 L470 380 L640 490 L800 430V600H0Z" fill="#818cf8"/><path d="M0 550Q200 510 400 550T800 540V600H0Z" fill="#5b3df5"/>`,
+`<circle cx="300" cy="260" r="190" fill="${L}"/><g fill="#16a34a"><ellipse cx="520" cy="380" rx="70" ry="230" transform="rotate(25 520 380)"/><ellipse cx="380" cy="440" rx="60" ry="200" transform="rotate(-30 380 440)" fill="#4ade80"/><ellipse cx="640" cy="470" rx="55" ry="190" transform="rotate(50 640 470)" fill="#15803d"/></g><path d="M0 560Q300 500 800 560V600H0Z" fill="#5b3df5"/>`,
+`<circle cx="400" cy="300" r="150" fill="${L}"/><path d="M0 380Q200 300 420 390T800 340V600H0Z" fill="#fcd34d"/><path d="M0 470Q260 400 520 480T800 450V600H0Z" fill="#fb923c"/><path d="M0 540Q300 490 800 550V600H0Z" fill="#ec4899"/>`][i%3];
+return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="${bg[0]}"/><rect y="300" width="800" height="300" fill="${bg[1]}"/>${art}</svg>`)}
+const imgs=()=>S.photos.length?S.photos.map(p=>p.src):[0,1,2].map(scene);
+const hero=()=>{const a=imgs();return a[(S.hero||0)%a.length]};
+const links=[['home','Home'],['tasks','Tasks'],['research','Research'],['life','Life'],['focus','Focus'],['settings','Photos']];
+const safeUrl=u=>/^https:\/\//i.test(u)?esc(u):'';
+const open=t=>t.status!=='Completed';
+function chips(key,it){return CFG[key].f.filter(f=>!['title','notes','upd','progress'].includes(f.k)&&it[f.k]).map(f=>{const v=it[f.k];
+if(f.t==='date')return`<span class="chip ${dd(v)<0&&!['Completed','Done','Read'].includes(it.status)?'late':''}">${fd(v)} · ${cd(v)}</span>`;
+if(f.t==='url')return safeUrl(v)?`<a class="chip" href="${safeUrl(v)}" target="_blank" rel="noopener">open link ↗</a>`:'';
+if(f.t==='sel')return`<button class="chip ${v==='High'?'hi':/Completed|Done|Read$|Tried|Worked/.test(v)?'ok':''}" data-a="cycle" data-k="${key}" data-id="${it.id}" data-f="${f.k}" title="Click to change">${esc(v)}</button>`;
+return`<span class="chip">${esc(v)}</span>`}).join('')}
+function streak(h){let n=0,d=new Date();if(!(h.days||[]).includes(T()))d.setDate(d.getDate()-1);while((h.days||[]).includes(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function row(key,it){const done=['Completed','Done','Read'].includes(it.status);
+const chk=key==='tasks'||key==='course'||key==='miles'?`<button class="chk ${done?'on':''}" data-a="toggle" data-k="${key}" data-id="${it.id}" aria-label="Toggle done">${done?'✓':''}</button>`:'';
+let ex='';if(it.progress!=null&&it.progress!=='')ex=`<div class="bar"><i style="width:${Math.min(100,it.progress)}%"></i></div>`;
+if(CFG[key].habit){const dots=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return`<span class="${(it.days||[]).includes(ymd(d))?'on':''}"></span>`}).join('');ex=`<div class="dots">${dots}</div><button class="chip" data-a="habit" data-id="${it.id}">${(it.days||[]).includes(T())?'Done today ✓':'Mark today'} · ${streak(it)}-day streak</button>`}
+const last=it.ups&&it.ups.length?`<div class="note">↳ ${fd(it.ups.at(-1).d)}: ${esc(it.ups.at(-1).t)}</div>`:'';
+return`<div class="row ${done?'done':''}">${chk}<div class="b"><div class="t">${esc(it.title)}</div><div>${chips(key,it)}</div>${it.notes?`<div class="note">${esc(it.notes)}</div>`:''}${last}${ex}</div><div class="acts"><button data-a="edit" data-k="${key}" data-id="${it.id}">Edit</button><button data-a="del" data-k="${key}" data-id="${it.id}" aria-label="Delete">✕</button></div></div>`}
+const list=(key,arr)=>arr.length?arr.map(i=>row(key,i)).join(''):`<div class="empty">Nothing here yet. Suspiciously peaceful.</div>`;
+function deadlines(){const a=[];S.tasks.filter(open).forEach(t=>t.due&&a.push({...t,src:'Task'}));S.course.filter(c=>c.status!=='Completed').forEach(t=>t.due&&a.push({...t,src:'Course'}));S.miles.filter(c=>c.status!=='Completed').forEach(t=>t.due&&a.push({...t,src:'Milestone'}));return a.sort((x,y)=>x.due.localeCompare(y.due))}
+const pOrd=t=>PR.indexOf(t.pri||'Medium');
+const V={};
+V.home=()=>{const h=new Date().getHours(),g=h<5?'Still up':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+const od=S.tasks.filter(t=>open(t)&&t.due&&dd(t.due)<0).length,left=S.tasks.filter(t=>open(t)&&t.due&&dd(t.due)<=0).length;
+const pri=S.tasks.filter(t=>open(t)&&(t.pri==='High'||(t.due&&dd(t.due)<=0))).sort((a,b)=>pOrd(a)-pOrd(b)).slice(0,3);
+const prog=S.tasks.filter(t=>t.status==='In Progress').slice(0,4),dl=deadlines().slice(0,4),im=imgs();
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const k=ymd(d);return{k,l:d.toLocaleDateString(undefined,{weekday:'short'}).slice(0,2),n:S.tasks.filter(t=>t.doneAt===k).length}}),mx=Math.max(1,...days.map(d=>d.n)),tot=days.reduce((a,d)=>a+d.n,0);
+const rd=S.papers.filter(p=>p.status==='Read').length;
+const card=(t,i)=>t?`<div class="fc"><img src="${im[(i+1)%im.length]}" alt=""><div class="cap"><span class="av">${esc(t.cat||'T')[0]}</span><div class="m"><b>${esc(t.title)}</b><span>${t.due?cd(t.due):esc(t.pri||'')+' priority'}</span></div><button class="cb" data-a="toggle" data-k="tasks" data-id="${t.id}" aria-label="Complete">✓</button><button class="cb" data-a="edit" data-k="tasks" data-id="${t.id}" aria-label="Edit">↗</button></div></div>`:`<div class="fc"><img src="${im[(i+1)%im.length]}" alt=""><div class="cap"><span class="av">+</span><div class="m"><b>Free slot</b><span>Add a priority</span></div><button class="cb" data-a="add" data-k="tasks">+</button></div></div>`;
+return`<div class="hero"><div><div class="eyebrow">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} · ${g}, <span data-a="name" style="cursor:pointer;border-bottom:2px solid var(--lime)" title="Rename">${esc(S.name)}</span></div><h1 data-a="tag" style="cursor:pointer" title="Click to edit your tagline">${(S.tag||'Research,\nan experiment\nat a time.').split('\n').map(esc).join('<br>')}</h1><p class="sub">Plan. Experiment. Survive.</p><a class="btn" href="#focus">Enter focus mode <i>→</i></a></div>
+<div class="hv"><img src="${hero()}" alt="Landscape"><label class="btn l" style="position:absolute;left:4%;bottom:7%;z-index:2">Change photo<input type="file" id="ph" accept="image/*" hidden></label><div class="float"><span class="av">${tot}</span><div><b>${left?left+' due today':'All clear'}</b>${tot} done this week</div></div></div></div>
+${od?`<div class="banner">Gentle reminder: ${od} overdue task${od>1?'s':''}. Pick the smallest one and begin.</div>`:''}
+<div class="band"><div><div class="eyebrow">Today’s priorities</div><h2>Small things shaping the thesis</h2><a class="eyebrow" href="#tasks" style="color:var(--ink)">See all tasks →</a></div><div class="cards">${[0,1,2].map(i=>card(pri[i],i)).join('')}</div></div>
+<div class="lbox"><div class="limec"><img src="${im[(S.hero+1)%im.length]}" alt=""></div><div><div class="eyebrow">Upcoming deadlines</div><h2>Don’t panic.<br>Just plan.</h2><p>Everything coming up, nearest first.</p><a class="btn o" href="#tasks">Browse tasks <i>→</i></a></div><div>${dl.length?dl.map(d=>`<a class="pr" href="#tasks"><span class="d">${new Date(d.due+'T00:00').getDate()}</span><div class="m"><b>${esc(d.title)}</b><span>${d.src} · ${cd(d.due)}</span></div><span class="go">→</span></a>`).join(''):'<div class="empty">No deadlines. Enjoy it.</div>'}</div></div>
+<div class="two"><div><div class="eyebrow">Tasks in progress</div><h2>Currently in flight</h2>${list('tasks',prog)}</div><div><div class="eyebrow">Research progress</div><h2>The long game</h2>${S.projects.map(p=>`<a class="pr" href="#research"><span class="d">${p.progress||0}%</span><div class="m"><b>${esc(p.title)}</b><span>${esc(p.status||'')}${p.due?' · '+cd(p.due):''}</span><div class="bar"><i style="width:${p.progress||0}%"></i></div></div><span class="go">→</span></a>`).join('')||'<div class="empty">Add a project in Research.</div>'}<a class="pr" href="#research"><span class="d">${rd}</span><div class="m"><b>Papers read</b><span>${rd} of ${S.papers.length}</span><div class="bar"><i style="width:${S.papers.length?rd/S.papers.length*100:0}%"></i></div></div><span class="go">→</span></a></div></div>
+<div class="dark"><div><div class="eyebrow">Weekly overview</div><h2>${tot} done.<br><em>${tot>4?'Remarkable.':'Keep going.'}</em></h2><p>${tot?`${tot} task${tot>1?'s':''} completed in 7 days, ${S.tasks.filter(open).length} still open.`:'Nothing completed yet this week. The first is the hardest.'}</p></div><div class="week">${days.map(d=>`<div class="${d.k===T()?'td':''}"><i style="height:${d.n/mx*110}px"></i>${d.l}</div>`).join('')}</div></div>
+<div class="strip">${im.slice(0,3).map((s,i)=>`<img src="${s}" data-a="hero" data-i="${i}" alt="">`).join('')}</div>`};
+V.tasks=()=>{let a=[...S.tasks];const r=ui.range;if(r!=='all'){const lim={today:0,week:7,month:31}[r];a=a.filter(t=>t.due&&dd(t.due)<=lim&&open(t))}
+if(ui.st==='Overdue')a=a.filter(t=>open(t)&&t.due&&dd(t.due)<0);else if(ui.st!=='all')a=a.filter(t=>t.status===ui.st);
+a.sort((x,y)=>(open(y)-open(x))||(x.due||'9').localeCompare(y.due||'9')||pOrd(x)-pOrd(y));
+const b=(o,v,c)=>`<button class="${ui[c]===v?'on':''}" data-a="filter" data-c="${c}" data-v="${v}">${o}</button>`;
+return`<div class="page"><div class="eyebrow">Everything on your plate</div><h1>Tasks</h1><div class="tabs">${[['all','All'],['today','Today'],['week','This week'],['month','This month']].map(x=>b(x[1],x[0],'range')).join('')}</div><div class="tabs">${['all',...ST,'Overdue'].map(x=>b(x==='all'?'Any status':x,x,'st')).join('')}</div><div class="btns" style="margin:0 0 10px"><button class="btn" data-a="add" data-k="tasks">+ New task</button></div>${list('tasks',a)}</div>`};
+const coll=v=>`<div class="page"><div class="eyebrow">${v==='research'?'The lab bench & the library':'Life outside the lab'}</div><h1>${v==='research'?'Research':'Life'}</h1><div class="tabs">${TABS[v].map(k=>`<button class="${ui.tab[v]===k?'on':''}" data-a="tab" data-v="${v}" data-k="${k}">${CFG[k].t}</button>`).join('')}</div><div class="btns" style="margin:0 0 10px"><button class="btn" data-a="add" data-k="${ui.tab[v]}">+ Add ${CFG[ui.tab[v]].n.toLowerCase()}</button></div>${list(ui.tab[v],S[ui.tab[v]])}</div>`;
+V.research=()=>coll('research');V.life=()=>coll('life');
+function cur(){const o=S.tasks.filter(open).sort((a,b)=>pOrd(a)-pOrd(b)||(a.due||'9').localeCompare(b.due||'9'));return o.find(t=>t.id===S.focusId)||o[0]}
+V.focus=()=>{const t=cur();if(!t)return`<div class="focus"><div class="eyebrow">Focus mode</div><h1>Nothing left to do.</h1><p class="sub" style="margin:auto">Go outside. Look at a tree.</p></div>`;
+return`<div class="focus"><div class="eyebrow">One thing at a time</div><h1>${esc(t.title)}</h1>${chips('tasks',t)}${t.notes?`<div class="note">${esc(t.notes)}</div>`:''}<div class="tm" id="tm">${fmt(ui.t)}</div><div class="btns" style="justify-content:center"><button class="btn" data-a="timer">${ui.run?'Pause':'Start 25 min'}</button><button class="btn o" data-a="fdone">Complete</button><button class="btn o" data-a="fnext">Another task</button></div></div>`};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+setInterval(()=>{if(ui.run){ui.t--;const e=$('#tm');if(e)e.textContent=fmt(ui.t);if(ui.t<=0){ui.run=0;ui.t=1500;toast('Time. Stretch, sip, breathe.');render()}}},1e3);
+V.settings=()=>`<div class="page"><div class="eyebrow">Make it yours</div><h1>Photos & backup</h1><p class="sub" style="max-width:56ch">Add your own pictures (they stay in this browser) — the first becomes your home banner; tap any to set it. Until then, soft illustrated landscapes fill in.</p><div class="btns"><label class="btn">Add photos<input type="file" id="ph" accept="image/*" multiple hidden></label></div><div class="pg">${imgs().map((s,i)=>`<div><img class="${i===(S.hero||0)%imgs().length?'hs':''}" src="${s}" data-a="hero" data-i="${i}" alt="">${S.photos.length?`<button data-a="rmphoto" data-i="${i}" aria-label="Remove">✕</button>`:''}</div>`).join('')}</div>
+<h2 style="margin:44px 0 12px;font-size:34px">Backup</h2><p class="sub" style="max-width:56ch">Data lives in this browser. Export regularly; import to restore or move devices.</p><div class="btns"><button class="btn" data-a="export">Export JSON</button><label class="btn o">Import backup<input type="file" id="im" accept=".json,application/json" hidden></label><button class="btn o" data-a="reset">Reset everything</button></div></div>`;
+function render(){let r=location.hash.slice(1);if(!V[r])r='home';$('#hd').innerHTML='<a class="logo" href="#home">✦ Doctoral HQ</a><nav>'+links.map(l=>`<a href="#${l[0]}" class="${l[0]===r?'on':''}">${l[1]}</a>`).join('')+'</nav><span id="cloud-status" style="font-size:11px;color:var(--mute);white-space:nowrap">'+(currentUser?'Cloud ready':'Local only')+'</span>'+(currentUser?'<button class="btn o" data-a="logout">Sign out</button>':'<button class="btn o" data-a="login">Sign in</button>')+'<button class="btn l" data-a="add" data-k="tasks">+ Quick add</button>';$('#main').innerHTML=V[r]()}
+function form(key,id){const c=CFG[key],it=id?S[key].find(x=>x.id===id):{},o=document.createElement('div');o.className='ov';
+o.innerHTML=`<form class="mod"><h3>${id?'Edit':'New'} ${c.n.toLowerCase()}</h3>${c.f.map(f=>{const v=it[f.k]??(f.k==='status'?(f.o[0]):f.k==='cat'?'Research':f.k==='pri'?'Medium':'');const n=`name="${f.k}"`;return`<label>${f.l}</label>`+(f.t==='sel'?`<select ${n}>${f.o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`:f.t==='ta'?`<textarea ${n} rows="3">${esc(v)}</textarea>`:`<input ${n} type="${f.t==='num'?'number':f.t==='url'?'url':f.t}" ${f.t==='num'?'min=0 max=100':''} value="${esc(v)}" ${f.k==='title'?'required':''}>`)}).join('')}<div class="btns"><button class="btn">Save</button><button type="button" class="btn o" data-a="close">Cancel</button></div></form>`;
+document.body.append(o);o.querySelector('input').focus();
+o.querySelector('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));if(v.progress!==undefined&&v.progress!=='')v.progress=Math.max(0,Math.min(100,+v.progress));
+let t=id?it:{id:uid()};const u=v.upd;delete v.upd;Object.assign(t,v);if(u){(t.ups=t.ups||[]).push({d:T(),t:u})}
+if(key==='tasks'||key==='course'||key==='miles'){if(t.status==='Completed')t.doneAt=t.doneAt||T();else delete t.doneAt}
+if(!id)S[key].push(t);save();o.remove();render()}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.ov')?.remove()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k,id,f,v,c,i}=b.dataset;const item=()=>S[k].find(x=>x.id===id);
+if(a==='login'){await googleSignIn();return}else if(a==='logout'){try{await signOut(auth)}catch(err){toast('Sign out failed.')}return}else if(a==='add')form(k);else if(a==='edit')form(k,id);else if(a==='close')document.querySelector('.ov').remove();
+else if(a==='del'){if(confirm&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure?';setTimeout(()=>{b.dataset.sure='';b.textContent='✕'},2500);return}S[k]=S[k].filter(x=>x.id!==id)}
+else if(a==='toggle'){const t=item(),d=t.status==='Completed';t.status=d?'In Progress':'Completed';d?delete t.doneAt:t.doneAt=T()}
+else if(a==='cycle'){const t=item(),o=CFG[k].f.find(x=>x.k===f).o;t[f]=o[(o.indexOf(t[f])+1)%o.length];if(f==='status'){t.status==='Completed'?t.doneAt=T():delete t.doneAt}}
+else if(a==='habit'){const h=S.habits.find(x=>x.id===id);h.days=h.days||[];const j=h.days.indexOf(T());j<0?h.days.push(T()):h.days.splice(j,1)}
+else if(a==='filter'){ui[c]=v}else if(a==='tab'){ui.tab[v]=k}
+else if(a==='name'){const n=prompt&&null;const o=document.createElement('div');o.className='ov';o.innerHTML='<form class="mod"><h3>What should I call you?</h3><input name="n" value="'+esc(S.name)+'"><div class="btns"><button class="btn">Save</button></div></form>';document.body.append(o);o.querySelector('input').focus();o.querySelector('form').onsubmit=ev=>{ev.preventDefault();S.name=new FormData(ev.target).get('n')||'Researcher';save();o.remove();render()};return}
+else if(a==='tag'){const o=document.createElement('div');o.className='ov';o.innerHTML='<form class="mod"><h3>Your tagline</h3><label>Press Enter to start a new line</label><textarea name="n" rows="3">'+esc(S.tag||'Research,\nan experiment\nat a time.')+'</textarea><div class="btns" style="margin-top:14px"><button class="btn">Save</button></div></form>';document.body.append(o);o.querySelector('textarea').focus();o.querySelector('form').onsubmit=ev=>{ev.preventDefault();S.tag=String(new FormData(ev.target).get('n')||'').trim();save();o.remove();render()};return}
+else if(a==='timer'){ui.run=!ui.run}else if(a==='fnext'){const o=S.tasks.filter(open),c2=cur();S.focusId=o[(o.indexOf(c2)+1)%o.length]?.id}
+else if(a==='fdone'){const t=cur();t.status='Completed';t.doneAt=T();ui.t=1500;ui.run=0;toast('Done. Tiny victory.')}
+else if(a==='hero'){S.hero=+i}
+else if(a==='rmphoto'){S.photos.splice(+i,1);S.hero=0}
+else if(a==='export'){const data=JSON.stringify(S,null,1),fn='doctoral-hq-backup-'+T()+'.json';try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:fn,data});return}catch(er){try{await navigator.clipboard.writeText(data);toast('Downloads unavailable — backup copied to clipboard.')}catch(e2){toast('Could not export here.')}return}}
+else if(a==='reset'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Click again to erase all';return}S=seed()}
+save();render()});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='ph'){[...el.files].forEach(fl=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);if(S.photos.length>=8){toast('Max 8 photos.');return}S.photos.push({id:uid(),src:cv.toDataURL('image/jpeg',.78)});S.hero=S.photos.length-1;save();render()};im.src=r.result};r.readAsDataURL(fl)})}
+if(el.id==='im'&&el.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.tasks)throw 0;S=d;save();render();toast('Backup restored.')}catch(x){toast('That file isn’t a valid backup.')}};r.readAsText(el.files[0])}});
+addEventListener('hashchange',()=>{scrollTo(0,0);render()});render();
+</script></body></html>
